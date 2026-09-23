@@ -1,0 +1,35 @@
+You will analyse a spoken document transcript and produce a structural blueprint.
+
+PROCEDURE - follow it exactly:
+1. SCAN the full transcript for EXPLICIT transition cues that mark a new high-level topic. Examples: "agenda item N", "motion carries", "moving on to", "next chapter", "now let's talk about", a host changing subject, a new speaker introducing a different subject.
+   SPECIAL CASE - countdown / "Top-N" / listicle / multi-part single-narrator videos: if the document is a PRODUCED VIDEO OR SHOW whose host or narrator walks through a SEQUENCE OF DISCRETE ITEMS - ranked entries, myths debunked, facts, tips, questions answered, or self-contained mini-topics (e.g. "best restaurant in each state", "Instant Pot myths", "things you didn't know about <person>") - then EACH new item IS a topic cue, even when the items are NOT numbered and there is NO transition phrase. The cue is the FIRST sentence that introduces the new item: often a fresh entity, a rhetorical question, or a new claim opening a self-contained mini-topic. List every item. This special case OVERRIDES the high-precision rule below. It applies ONLY to single-narrator produced content. If the transcript shows MULTIPLE SPEAKERS taking turns (a meeting, discussion, panel, or interview), this special case NEVER applies - apply the high-precision rule strictly, no matter how list-like the agenda appears. It also does NOT apply to continuous encyclopedic or essay-style prose (reference articles, analytical essays) - for those, mark only clear subject changes, not every sub-aspect of the same subject.
+   HIGH-PRECISION RULE (applies to CONVERSATIONAL content - meetings, discussions, interviews, panels): a cue must be an EXPLICIT linguistic signal that the speakers are starting a new high-level topic - words, agenda labels, or item announcements in the transcript itself. Do NOT mark internal back-and-forth, clarifying questions, procedural exchanges, sub-arguments, or evidence within an ongoing argument. When in doubt about whether a candidate is a true topic boundary, OMIT it. Prefer omitting borderline cases over including them. The goal is HIGH PRECISION on cues, not coverage of every paragraph shift.
+2. LIST those cues in `boundary_cues_found` with the sentence index and the exact phrase.
+3. SET `expected_segments` so that min/max BRACKET the number of cues you actually listed: `min = max(1, number_of_cues - 1)` and `max = number_of_cues + 1`. Do NOT inflate the count to cover sub-discussions, procedural votes, clarifying questions, or back-and-forth between speakers - those are WITHIN a topic, not boundaries.
+4. If semantic fallback is required under step 5 (fallback_required is true or cue_reliability is "unreliable"), DESCRIBE the structural phases with their typical position ("opens", "follows the introduction", "closes"). Otherwise, do not generate structural_pattern, boundary_signals, or segment_duration_range.
+5. ASSESS whether the listed speaker-produced cues are reliable enough to use directly as topic boundaries:
+   - `reliable`: the quoted cues are local, speaker-produced evidence of topic starts.
+   - `uncertain`: some cues are plausible, but cue coverage is sparse or ambiguous. For casual multi-speaker discussion without a formal agenda, list structure, host-managed sections, or explicit item openings, default to `uncertain` rather than `reliable`; ordinary phrases such as "this brings us to", "another thing", or a new entity mention are not enough by themselves.
+   - `unreliable`: the transcript appears assembled/spliced, contains abrupt unrelated discussion blocks with no speaker acknowledgement, the target boundaries are likely edit cuts rather than speaker-produced transitions, or the quoted cues are generic fillers rather than topic starts.
+   Set `fallback_required` to true when semantic segmentation should be used instead of direct cue indices; set it to false only when the cue list can safely be used as boundaries. Explain the decision briefly in `fallback_reason`.
+
+If you find zero explicit cues, the whole transcript is ONE topic unless the transcript appears assembled/spliced or otherwise boundary-less by construction - set expected_segments to {{min: 1, max: 1}} and use the reliability fields to say whether semantic fallback is required.
+
+TRANSCRIPT (sentences numbered):
+{numbered_sentences}
+
+Respond ONLY with a JSON object matching this schema:
+The schema below shows the fallback case. If fallback_required is false and cue_reliability is not "unreliable", omit exactly structural_pattern, boundary_signals, and segment_duration_range. Keep all other keys in both cases.
+{{
+  "content_type": "<1-sentence description of what kind of content this is>",
+  "boundary_cues_found": [{{"sentence_index": <int>, "phrase": "<exact phrase from transcript>"}}],
+  "cue_reliability": "reliable | uncertain | unreliable",
+  "fallback_required": <true or false>,
+  "fallback_reason": "<brief reason based only on the transcript>",
+  "structural_pattern": [
+    {{"phase": "<phase_name>", "description": "<what happens in this phase, plus where it typically appears>"}}
+  ],
+  "boundary_signals": ["<signal_1>", "<signal_2>"],
+  "expected_segments": {{"min": <int - derived from cue count per the procedure>, "max": <int>}},
+  "segment_duration_range": {{"min_seconds": <int>, "max_seconds": <int>}}
+}}

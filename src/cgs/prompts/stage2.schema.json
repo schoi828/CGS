@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CGS Stage 2 requested output",
+  "description": "Descriptive schema for the boundary array requested by the released Stage-2 prompt. This resource is not passed to providers or enforced by the runtime parser. The evaluated parser additionally accepts a segments wrapper, a single boundary object, and numeric-string start indices. Empty or failed output uses the existing start-only recovery; nonempty output retains the evaluated merge policy.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "start_sentence": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Index of the first transcript sentence in a topic segment."
+      },
+      "title": {
+        "type": "string"
+      },
+      "phase": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "start_sentence",
+      "title",
+      "phase"
+    ],
+    "additionalProperties": false
+  }
+}

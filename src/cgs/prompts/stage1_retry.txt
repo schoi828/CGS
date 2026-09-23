@@ -1,0 +1,5 @@
+
+
+Your previous response was not valid JSON or did not match the required schema.
+Error: {error}
+Respond ONLY with the JSON object. Do not include any other text.

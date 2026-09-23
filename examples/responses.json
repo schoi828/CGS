@@ -1,0 +1,19 @@
+[
+  {
+    "content_type": "A synthetic planning discussion",
+    "boundary_cues_found": [
+      {
+        "sentence_index": 3,
+        "phrase": "Now let us talk about the workshop."
+      }
+    ],
+    "cue_reliability": "reliable",
+    "fallback_required": false,
+    "fallback_reason": "An explicit transition introduces the second topic.",
+    "expected_segments": {
+      "min": 1,
+      "max": 2
+    }
+  }
+]
+

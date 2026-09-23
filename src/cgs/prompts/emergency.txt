@@ -1,0 +1,9 @@
+Segment the following spoken transcript into coherent topic chapters.
+For each chapter, output the starting sentence number and a short title.
+
+{prev_context}
+
+TRANSCRIPT (sentences numbered):
+{numbered_sentences}
+
+Output ONLY a JSON array: [{{"start_sentence": N, "title": "..."}}]

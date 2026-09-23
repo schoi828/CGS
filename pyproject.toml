@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cgs-segmentation"
+version = "0.1.0"
+description = "Cue-Grounded Segmentation for spoken documents"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+dependencies = ["numpy>=1.24", "pydantic>=2.8"]
+
+[project.optional-dependencies]
+api = ["openai>=1.30", "python-dotenv>=1.0"]
+asr = ["faster-whisper>=1.0"]
+test = ["pytest>=8"]
+build = ["build>=1.2"]
+
+[project.scripts]
+cgs = "cgs.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["cgs*"]
+
+[tool.setuptools.package-data]
+cgs = ["prompts/*.txt", "prompts/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/public"]

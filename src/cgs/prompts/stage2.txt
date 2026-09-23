@@ -1,0 +1,20 @@
+You are segmenting a spoken document. This content has been analysed and has the following structure:
+
+CONTENT TYPE: {content_type}
+
+STRUCTURAL PHASES:
+{formatted_phases}
+
+BOUNDARY SIGNALS: {boundary_signals}
+
+EXPECTED SEGMENTS: {min_segments} to {max_segments}
+
+SEGMENT DURATION: {min_duration}s to {max_duration}s{exemplars_block}
+
+{prev_context}
+
+TRANSCRIPT (sentences numbered):
+{numbered_sentences}
+
+Output ONLY a JSON array of segment boundaries:
+[{{"start_sentence": <N>, "title": "...", "phase": "..."}}]

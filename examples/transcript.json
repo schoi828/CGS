@@ -1,0 +1,12 @@
+{
+  "id": "synthetic-demo",
+  "gt_boundaries": [0, 3],
+  "sentences": [
+    "Let us discuss the garden plan.",
+    "The first bed needs more soil.",
+    "We can plant beans there.",
+    "Now let us talk about the workshop.",
+    "We need two tables for the lesson.",
+    "The session will start at noon."
+  ]
+}

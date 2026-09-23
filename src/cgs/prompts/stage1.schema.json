@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CGS Stage 1 requested output",
+  "description": "Descriptive schema for the output requested by the released Stage-1 prompt. This resource is not passed to providers or enforced by the runtime parser. The evaluated parser also accepts some coercions and defaults; see cgs.parsing.parse_blueprint. Guidance is requested only when semantic fallback is needed.",
+  "type": "object",
+  "properties": {
+    "content_type": {
+      "type": "string",
+      "description": "A short description inferred from this transcript; Stage 2 uses the fixed label 'spoken document' instead."
+    },
+    "boundary_cues_found": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sentence_index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "phrase": {
+            "type": "string",
+            "description": "An exact topic-opening phrase from the transcript."
+          }
+        },
+        "required": [
+          "sentence_index",
+          "phrase"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "cue_reliability": {
+      "type": "string",
+      "enum": [
+        "reliable",
+        "uncertain",
+        "unreliable"
+      ]
+    },
+    "fallback_required": {
+      "type": "boolean"
+    },
+    "fallback_reason": {
+      "type": "string"
+    },
+    "expected_segments": {
+      "type": "object",
+      "description": "Always requested. The prompt derives the range from the number n of listed cues: max(1,n-1) to n+1; for zero explicit cues it requests 1 to 1. These arithmetic relationships are prompt instructions, not runtime constraints.",
+      "properties": {
+        "min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "min",
+        "max"
+      ],
+      "additionalProperties": false
+    },
+    "structural_pattern": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "phase": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "phase",
+          "description"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "boundary_signals": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "segment_duration_range": {
+      "type": "object",
+      "description": "Generated duration guidance in seconds, not observed timing or a fixed method constant.",
+      "properties": {
+        "min_seconds": {
+          "type": "number"
+        },
+        "max_seconds": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "min_seconds",
+        "max_seconds"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "content_type",
+    "boundary_cues_found",
+    "cue_reliability",
+    "fallback_required",
+    "fallback_reason",
+    "expected_segments"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "fallback_required": {
+            "const": false
+          },
+          "cue_reliability": {
+            "enum": [
+              "reliable",
+              "uncertain"
+            ]
+          }
+        },
+        "required": [
+          "fallback_required",
+          "cue_reliability"
+        ]
+      },
+      "then": {
+        "description": "The prompt asks the direct route to omit exactly these three guidance fields.",
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "structural_pattern"
+              ]
+            },
+            {
+              "required": [
+                "boundary_signals"
+              ]
+            },
+            {
+              "required": [
+                "segment_duration_range"
+              ]
+            }
+          ]
+        }
+      },
+      "else": {
+        "required": [
+          "structural_pattern",
+          "boundary_signals",
+          "segment_duration_range"
+        ]
+      }
+    }
+  ]
+}
